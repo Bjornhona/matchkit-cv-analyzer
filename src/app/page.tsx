@@ -1,65 +1,151 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-[#0A0A0F] text-[#E8E8F0] font-mono">
+
+      {/* Nav */}
+      <nav className="border-b border-[#1E1E2E] bg-[#13131A] px-10 py-5 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-[#00E5A0] rounded-md flex items-center justify-center text-[#0A0A0F] font-bold text-sm font-sans">
+            ⚡
+          </div>
+          <span className="text-sm font-semibold tracking-widest uppercase font-sans">
+            MatchKit
+          </span>
+        </div>
+        <Link
+          href="/analyze"
+          className="text-xs text-[#00E5A0] border border-[#00E5A0]/30 rounded-lg px-4 py-2 tracking-widest uppercase hover:bg-[#00E5A0]/10 transition-colors"
+        >
+          Launch App →
+        </Link>
+      </nav>
+
+      {/* Hero */}
+      <section className="max-w-4xl mx-auto px-6 pt-28 pb-20 text-center">
+        <p className="text-xs tracking-[0.25em] text-[#00E5A0] uppercase mb-6">
+          AI-Powered CV Analyser
+        </p>
+        <h1 className="text-5xl md:text-6xl font-bold font-sans tracking-tight leading-[1.08] mb-6">
+          Stop sending CVs<br />
+          <span className="text-[#00E5A0]">into the void.</span>
+        </h1>
+        <p className="text-[#6B6B8A] text-base max-w-lg mx-auto leading-relaxed mb-10">
+          Paste your CV and any job description. MatchKit tells you exactly
+          how well you match, what&apos;s missing, and how to rewrite the weak parts —
+          in seconds.
+        </p>
+        <Link
+          href="/analyze"
+          className="inline-block bg-[#00E5A0] text-[#0A0A0F] font-bold font-sans uppercase tracking-widest text-sm px-10 py-4 rounded-xl hover:opacity-90 hover:-translate-y-0.5 transition-all"
+        >
+          Analyse My CV →
+        </Link>
+        <p className="text-[#6B6B8A] text-xs mt-4 tracking-wide">
+          Free to use · No sign-up required · Powered by Gemini AI
+        </p>
+      </section>
+
+      {/* Features */}
+      <section className="max-w-4xl mx-auto px-6 pb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              icon: "◎",
+              title: "Match Score",
+              desc: "See instantly how well your CV fits the role — 0 to 100.",
+            },
+            {
+              icon: "✗",
+              title: "Gap Analysis",
+              desc: "Know exactly what skills and keywords are missing.",
+            },
+            {
+              icon: "→",
+              title: "Rewrite Help",
+              desc: "Weak CV phrases rewritten with measurable, strong language.",
+            },
+            {
+              icon: "◈",
+              title: "Keywords",
+              desc: "The exact terms recruiters and ATS systems are scanning for.",
+            },
+          ].map((f, i) => (
+            <div
+              key={i}
+              className="bg-[#13131A] border border-[#1E1E2E] rounded-xl p-6 hover:border-[#00E5A0]/30 transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <div className="text-[#00E5A0] text-xl mb-4">{f.icon}</div>
+              <h3 className="text-sm font-bold font-sans mb-2 tracking-wide">
+                {f.title}
+              </h3>
+              <p className="text-xs text-[#6B6B8A] leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="border-t border-[#1E1E2E] bg-[#13131A]">
+        <div className="max-w-4xl mx-auto px-6 py-20">
+          <p className="text-xs tracking-[0.2em] text-[#00E5A0] uppercase mb-10 text-center">
+            How it works
           </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { step: "01", title: "Paste your CV", desc: "Copy and paste your full CV text — no file upload needed." },
+              { step: "02", title: "Add the job description", desc: "Paste the full job posting you want to apply for." },
+              { step: "03", title: "Get your analysis", desc: "AI returns your score, gaps, keywords and rewrites instantly." },
+            ].map((s, i) => (
+              <div key={i} className="flex gap-5">
+                <span className="text-3xl font-bold font-sans text-[#1E1E2E] tabular-nums shrink-0">
+                  {s.step}
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold font-sans mb-2 tracking-wide">
+                    {s.title}
+                  </h3>
+                  <p className="text-xs text-[#6B6B8A] leading-relaxed">{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-4xl mx-auto px-6 py-24 text-center">
+        <h2 className="text-3xl font-bold font-sans tracking-tight mb-4">
+          Ready to find your match?
+        </h2>
+        <p className="text-[#6B6B8A] text-sm mb-8 max-w-sm mx-auto leading-relaxed">
+          No account. No credit card. Just paste and go.
+        </p>
+        <Link
+          href="/analyze"
+          className="inline-block bg-[#00E5A0] text-[#0A0A0F] font-bold font-sans uppercase tracking-widest text-sm px-10 py-4 rounded-xl hover:opacity-90 hover:-translate-y-0.5 transition-all"
+        >
+          Analyse My CV →
+        </Link>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-[#1E1E2E] px-10 py-6 flex items-center justify-between text-[#6B6B8A] text-xs">
+        <span>MatchKit © 2026</span>
+        <span>
+          Built by{" "}
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://asaeriksson.com"
             target="_blank"
             rel="noopener noreferrer"
+            className="text-[#00E5A0] hover:underline"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            Åsa Eriksson
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </span>
+      </footer>
+
+    </main>
   );
 }
