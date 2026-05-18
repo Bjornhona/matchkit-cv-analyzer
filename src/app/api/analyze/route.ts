@@ -30,9 +30,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(parsed);
   } catch (error) {
     console.error("Gemini API error:", error);
-    return NextResponse.json(
-      { error: "Analysis failed. Please try again." },
-      { status: 500 }
-    );
+
+    const message =
+      error instanceof Error && error.message.includes("503")
+        ? "The AI is experiencing high demand right now. Please try again in a moment."
+        : "Analysis failed. Please try again.";
+  
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
