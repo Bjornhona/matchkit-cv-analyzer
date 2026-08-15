@@ -16,6 +16,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://matchkit-cv-analyzer.vercel.app"),
   title: "MatchKit — AI CV Analyser",
   description:
     "Match your CV against any job description. Get a score, gap analysis, missing keywords and rewrite suggestions — powered by AI.",
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MatchKit — AI CV Analyser",
     description: "Know your match. Get the interview.",
-    url: "https://matchkit.vercel.app",
+    // Relative — resolved against metadataBase, so the host is declared once.
+    url: "/",
     siteName: "MatchKit",
     locale: "en_US",
     type: "website",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PrivacyNotice from "@/components/PrivacyNotice";
 
 export default function HomePage() {
   return (
@@ -45,6 +46,8 @@ export default function HomePage() {
         <p className="text-[#6B6B8A] text-xs mt-4 tracking-wide">
           Free to use · No sign-up required · Powered by Gemini AI
         </p>
+
+        <PrivacyNotice className="mt-10 max-w-lg mx-auto text-left" />
       </section>
 
       {/* Features */}

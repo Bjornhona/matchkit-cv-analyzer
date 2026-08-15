@@ -4,6 +4,7 @@ import { useState } from "react";
 import ScoreMeter from "@/components/ScoreMeter";
 import RewriteRow from "@/components/RewriteRow";
 import KeywordChips from "@/components/KeywordChips";
+import PrivacyNotice from "@/components/PrivacyNotice";
 
 interface AnalysisResult {
   matchScore: number;
@@ -94,6 +95,8 @@ export default function AnalyzePage() {
             />
           </div>
         </div>
+
+        <PrivacyNotice className="mb-5" />
 
         {/* Button */}
         <button
